@@ -341,6 +341,30 @@ let Game = {
 
 			this.countCurrentQuestion++
 			this.isPick = false
+		},
+		completed(){
+			this.isComplete = true
+			this.autoSave()
+			clearInterval(this.idTimer)
+			this.idTimer = null
+		},
+		submit(){
+			if(this.playerName.trim() == "") alert("Name!")
+
+			let objData = {
+				mode: this.mode,
+				name: this.playerName,
+				formatedTime: this.formatedTime,
+				score: this.countScore,
+				time: this.time,
+			}
+
+			let dataPrev = JSON.parse(localStorage.getItem("saved_records")) || []
+		
+			dataPrev.push(objData)
+			localStorage.setItem("saved_records", JSON.stringify(dataPrev))
+
+			this.$router.push({name:"leaderboard",params:{mode:this.mode}})
 		}
 	},
 	computed:{
@@ -356,10 +380,7 @@ let Game = {
 	watch:{
 		countCurrentQuestion(){
 			if(this.countCurrentQuestion >= this.totalQuestion){
-				this.isComplete = true
-				this.autoSave()
-				clearInterval(this.idTimer)
-				this.idTimer = null
+				this.completed()
 				return
 			}
 		}
@@ -394,7 +415,7 @@ let Game = {
 					<p>{{ formatedTime }} <span>Rank #2</span></p>
 				</span>
 				<input v-model="playerName" style="width: 100%;" class="input-group-text" type="text" required placeholder="Enter Name">
-				<button style="width: 100%;margin: 0.5rem 0;" class="btn btn-success">Submit</button>
+				<button @click="submit" style="width: 100%;margin: 0.5rem 0;" class="btn btn-success">Submit</button>
 			</div>
 		</div>
 
