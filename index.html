@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Document</title>
+	<link rel="stylesheet" href="style.css">
+	<link rel="stylesheet" href="./libs/bootstrap.min.css">
+	<script src="./libs/bootstrap.min.js"></script>
+	<script src="./libs/vue.global.min.js"></script>
+	<script src="./libs/vue-router.global.min.js"></script>
+</head>
+
+<body>
+
+	<div id="root">
+		<router-view></router-view>
+	</div>
+
+	<script type="module">
+		let { createApp } = Vue
+		let { createRouter, createWebHashHistory } = VueRouter
+
+		let Index = () => import("./pages/Index.js")
+		let Game = () => import("./pages/Game.js")
+		let Leaderboard = () => import("./pages/Leaderboard.js")
+
+		let routes = [
+			{ path: "/", name: "index", component: Index },
+			{ path: "/game/:mode", name: "game", component: Game },
+			{ path: "/leaderboard/:mode", name: "leaderboard", component: Leaderboard }
+		]
+
+		let router = createRouter({
+			history: createWebHashHistory(),
+			routes
+		})
+
+		createApp({}).use(router).mount("#root")
+	</script>
+</body>
+
+</html>
